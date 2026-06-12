@@ -1,0 +1,16 @@
+# Editor / IDE
+.cursor/
+
+# Paquete CorelDRAW (solo lectura local)
+color/
+META-INF/
+styles/
+content/
+embed/
+font/
+mimetype
+previews/
+
+# Fuentes de diseño
+*.cdr.zip
+*.jpeg

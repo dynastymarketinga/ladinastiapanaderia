@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panadería La Dinastía — Recién salido del horno</title>
+  <meta name="description" content="Panadería La Dinastía en Montevideo. Delivery, menú, tortas y promociones. Recién salido del horno, no importa la hora que leas esto.">
+  <!-- Actualizar SITE_URL al dominio final de Vercel -->
+  <meta property="og:title" content="Panadería La Dinastía">
+  <meta property="og:description" content="Recién salido del horno. Delivery, menú, tortas y más.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ladinastiapanaderia.vercel.app/">
+  <meta property="og:image" content="https://ladinastiapanaderia.vercel.app/assets/images/pan-de-jamon-hero.png">
+  <meta property="og:image:width" content="720">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:locale" content="es_UY">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Panadería La Dinastía">
+  <meta name="twitter:description" content="Recién salido del horno. Delivery, menú, tortas y más.">
+  <meta name="twitter:image" content="https://ladinastiapanaderia.vercel.app/assets/images/pan-de-jamon-hero.png">
+  <link rel="canonical" href="https://ladinastiapanaderia.vercel.app/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%237A1C24'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FFFFFF' font-family='Georgia,serif' font-size='16' font-weight='700'%3ED%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,900&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-burgundy: #7A1C24;
+      --color-burgundy-deep: #600005;
+      --color-black: #000000;
+      --color-white: #FFFFFF;
+      --color-cream: #FFF9F3;
+      --color-gold: #CCA352;
+      --color-gold-hover: #E5B85C;
+      --radius-pill: 9999px;
+      --transition-tap: 0.2s ease;
+      --shadow-premium: 0 10px 30px rgba(0, 0, 0, 0.3);
+      --shadow-pill: 0 5px 0 var(--color-burgundy-deep), 0 10px 28px rgba(0, 0, 0, 0.55);
+      --shadow-circle: 0 6px 0 rgba(0, 0, 0, 0.12), 0 12px 28px rgba(0, 0, 0, 0.35);
+      --pad-x: 1.25rem;
+      --border-hairline: 1px solid rgba(204, 163, 82, 0.35);
+      --font-display: "Playfair Display", "Libre Bodoni", serif;
+      --font-ui: "DM Sans", Arial, sans-serif;
+      --nav-height: 3.5rem;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-ui);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--color-white);
+      background-color: var(--color-black);
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: clip;
+      padding-top: var(--nav-height);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html {
+      background-color: var(--color-black);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    main {
+      display: block;
+      width: 100%;
+      overflow: visible;
+    }
+
+    [id] {
+      scroll-margin-top: calc(var(--nav-height) + 0.75rem);
+    }
+
+    /* ── Scroll top ── */
+    .scroll-top {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 100;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      background-color: var(--color-burgundy);
+      border: 2px solid var(--color-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-premium);
+      transition: transform var(--transition-tap);
+    }
+
+    .scroll-top:hover,
+    .scroll-top:active,
+    .scroll-top:focus-visible {
+      transform: scale(1.05);
+    }
+
+    .scroll-top:focus-visible {
+      outline: 2px solid var(--color-cream);
+      outline-offset: 3px;
+    }
+
+    .scroll-top svg {
+      width: 1.125rem;
+      height: 1.125rem;
+      fill: var(--color-white);
+    }
+
+    /* ── Navbar trigos ── */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      height: var(--nav-height);
+      background-color: var(--color-burgundy);
+      border-bottom: none;
+    }
+
+    .site-nav__inner {
+      height: 100%;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 0 var(--pad-x);
+      display: grid;
+      grid-template-columns: 2.25rem 1fr 2.25rem;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .site-nav__wheat {
+      width: 1.75rem;
+      height: 2.25rem;
+      color: var(--color-gold);
+    }
+
+    .site-nav__wheat--right {
+      justify-self: end;
+      transform: scaleX(-1);
+    }
+
+    .site-nav__brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform var(--transition-tap);
+    }
+
+    .site-nav__brand:hover,
+    .site-nav__brand:active,
+    .site-nav__brand:focus-visible {
+      transform: scale(1.05);
+    }
+
+    .site-nav__brand:focus-visible {
+      outline: 2px solid var(--color-gold);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .site-nav__brand-sub {
+      font-size: 0.5rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--color-cream);
+      line-height: 1;
+    }
+
+    .site-nav__brand-main {
+      font-family: var(--font-display);
+      font-size: 0.8125rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    /* ── 1. Hero — logo pantalla completa ── */
+    .hero-header {
+      width: 100%;
+      min-height: calc(100svh - var(--nav-height));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      background-color: var(--color-burgundy);
+    }
+
+    .logo-card {
+      width: 100%;
+      min-height: calc(100svh - var(--nav-height));
+      padding: 2.5rem var(--pad-x);
+      text-align: center;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      background-color: var(--color-burgundy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero__welcome {
+      font-family: var(--font-display);
+      font-size: clamp(1.375rem, 5.5vw, 1.75rem);
+      font-weight: 700;
+      font-style: italic;
+      margin-bottom: 1.25rem;
+      color: var(--color-cream);
+      display: none;
+    }
+
+    .logo-sub {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--color-cream);
+      margin-bottom: 0.25rem;
+    }
+
+    .logo-main {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(2.125rem, 10vw, 2.625rem);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      line-height: 1.05;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .logo-stars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-bottom: 1.125rem;
+    }
+
+    .star-icon {
+      width: 1rem;
+      height: 1rem;
+      fill: var(--color-gold);
+    }
+
+    .logo-handle {
+      display: inline-block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-gold);
+      transition: transform var(--transition-tap), color var(--transition-tap);
+    }
+
+    .logo-handle:hover,
+    .logo-handle:active,
+    .logo-handle:focus-visible {
+      transform: scale(1.05);
+      color: var(--color-gold-hover);
+    }
+
+    .logo-handle:focus-visible {
+      outline: 2px solid var(--color-gold);
+      outline-offset: 4px;
+    }
+
+    /* ── 2. Bienvenida — sticky + espaciador (CSS puro, todos los navegadores) ── */
+    .bienvenida-section {
+      width: 100%;
+      --panel-h: calc(100svh - var(--nav-height));
+      --panel-half: calc(var(--panel-h) * 0.5);
+      position: relative;
+      isolation: isolate;
+    }
+
+    .bienvenida-upper,
+    .bienvenida-lower {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem var(--pad-x);
+      text-align: center;
+    }
+
+    .bienvenida-upper {
+      position: sticky;
+      top: var(--nav-height);
+      z-index: 1;
+      height: var(--panel-h);
+      background-color: var(--color-burgundy);
+    }
+
+    /* Espacio de scroll: mantiene la carta vinotinto a pantalla completa un tramo más */
+    .bienvenida-spacer {
+      height: var(--panel-h);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .bienvenida-lower {
+      position: sticky;
+      top: calc(var(--nav-height) + var(--panel-half));
+      z-index: 2;
+      height: var(--panel-half);
+      background-color: var(--color-white);
+    }
+
+    .card-upper-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 8vw, 3rem);
+      font-weight: 900;
+      line-height: 1.1;
+      text-transform: uppercase;
+      text-wrap: balance;
+      max-width: 18ch;
+      color: var(--color-white);
+    }
+
+    .card-lower-text {
+      font-size: clamp(0.875rem, 3.8vw, 1.125rem);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-burgundy);
+      text-wrap: balance;
+      line-height: 1.45;
+      max-width: 22ch;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bienvenida-section {
+        display: flex;
+        flex-direction: column;
+        min-height: var(--panel-h);
+      }
+
+      .bienvenida-spacer {
+        display: none;
+      }
+
+      .bienvenida-upper,
+      .bienvenida-lower {
+        position: relative;
+        top: auto;
+        flex: 1;
+        min-height: var(--panel-half);
+        height: auto;
+        margin-top: 0;
+      }
+    }
+
+    /* ── 3. Conversión — CTAs 3D Amanecer ── */
+    .conversion {
+      width: 100%;
+      background-color: var(--color-black);
+      padding: 2.5rem var(--pad-x) 2rem;
+    }
+
+    .conversion__header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .conversion__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 6vw, 2.5rem);
+      font-weight: 700;
+      color: var(--color-burgundy);
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+    }
+
+    .conversion__subtitle {
+      font-family: var(--font-ui);
+      font-size: clamp(0.875rem, 3.5vw, 1.125rem);
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.55);
+      letter-spacing: 0.04em;
+    }
+
+    .conversion__nav {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 14rem;
+      margin: 0 auto;
+    }
+
+    .conversion__nav .cta-item:nth-child(5) {
+      grid-column: auto;
+      justify-self: stretch;
+      width: 100%;
+    }
+
+    .cta-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform var(--transition-tap);
+    }
+
+    .cta-item:hover,
+    .cta-item:active,
+    .cta-item:focus-visible {
+      transform: scale(1.05);
+    }
+
+    .cta-item:focus-visible {
+      outline: 2px solid var(--color-gold);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .cta-circle {
+      width: 4.5rem;
+      height: 4.5rem;
+      border-radius: 50%;
+      background-color: var(--color-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-circle);
+      flex-shrink: 0;
+    }
+
+    .cta-circle svg {
+      width: 2rem;
+      height: 2rem;
+      fill: var(--color-burgundy);
+    }
+
+    .cta-pill {
+      display: block;
+      width: 100%;
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.5rem;
+      background-color: var(--color-burgundy);
+      color: var(--color-white);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-pill);
+    }
+
+    .cta-pill__label {
+      display: block;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: clamp(0.625rem, 2.5vw, 0.75rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    /* ── 4. Reels ── */
+    .social-section {
+      width: 100%;
+      background-color: var(--color-black);
+      padding: 0 var(--pad-x) 0;
+    }
+
+    .social-header {
+      text-align: center;
+      padding: 2rem 0 1.25rem;
+      border-top: var(--border-hairline);
+    }
+
+    .social-tag {
+      display: block;
+      font-size: 0.625rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .social-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.375rem, 5.5vw, 1.625rem);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      line-height: 1.15;
+    }
+
+    .social-handle-link {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-gold);
+      transition: transform var(--transition-tap), color var(--transition-tap);
+    }
+
+    .social-handle-link:hover,
+    .social-handle-link:active,
+    .social-handle-link:focus-visible {
+      transform: scale(1.05);
+      color: var(--color-gold-hover);
+    }
+
+    .social-handle-link:focus-visible {
+      outline: 2px solid var(--color-gold);
+      outline-offset: 3px;
+    }
+
+    .reels-grid-wrap {
+      width: 100%;
+      max-width: 935px;
+      margin: 0 auto;
+      padding-bottom: 0.5rem;
+    }
+
+    .reels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      width: 100%;
+    }
+
+    .reel-card {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      overflow: hidden;
+      background-color: #1a1a1a;
+      transition: opacity var(--transition-tap);
+    }
+
+    .reel-card:hover,
+    .reel-card:active,
+    .reel-card:focus-visible {
+      opacity: 0.88;
+    }
+
+    .reel-card:focus-visible {
+      outline: 2px solid var(--color-gold);
+      outline-offset: 1px;
+    }
+
+    .reel-card__thumb {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .reels-more {
+      display: flex;
+      justify-content: center;
+      padding: 2.75rem 0 2.5rem;
+    }
+
+    .reels-more__link {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background-color: var(--color-burgundy);
+      color: var(--color-white);
+      border-radius: var(--radius-pill);
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: var(--shadow-pill);
+      transition: transform var(--transition-tap);
+    }
+
+    .reels-more__link:hover,
+    .reels-more__link:active,
+    .reels-more__link:focus-visible {
+      transform: scale(1.05);
+    }
+
+    .reels-more__link:focus-visible {
+      outline: 2px solid var(--color-white);
+      outline-offset: 3px;
+    }
+
+    /* ── 5. Producto — cierre full-width ── */
+    .producto-section {
+      width: 100%;
+      background-color: var(--color-black);
+      padding: 1.5rem var(--pad-x) 3rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .producto-frame {
+      --frame-size: min(16rem, 62vw);
+      width: var(--frame-size);
+      height: var(--frame-size);
+      border-radius: 50%;
+      padding: 5px;
+      background-color: var(--color-gold);
+      box-shadow:
+        0 0 0 3px var(--color-burgundy),
+        var(--shadow-premium);
+      flex-shrink: 0;
+    }
+
+    .producto-hero {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+
+    /* ── 6. Footer ── */
+    .main-footer {
+      width: 100%;
+      background-color: var(--color-burgundy);
+      border-top: none;
+      padding: 2.5rem var(--pad-x) 4.5rem;
+      text-align: center;
+    }
+
+    .footer-logo-title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .footer-logo-sub {
+      display: block;
+      font-size: 0.625rem;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-bottom: 1rem;
+    }
+
+    .footer-contact-info {
+      font-size: 0.8125rem;
+      color: var(--color-cream);
+      line-height: 1.65;
+      margin-bottom: 1rem;
+      padding-top: 1rem;
+      border-top: var(--border-hairline);
+    }
+
+    .footer-address {
+      font-style: normal;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .footer-phone-link {
+      color: var(--color-gold);
+      font-weight: 600;
+      transition: color var(--transition-tap);
+    }
+
+    .footer-phone-link:hover,
+    .footer-phone-link:focus-visible {
+      color: var(--color-gold-hover);
+    }
+
+    .footer-copyright {
+      font-size: 0.625rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    @media (min-width: 768px) {
+      :root {
+        --pad-x: 2rem;
+      }
+
+      .hero__welcome {
+        display: block;
+      }
+
+      .conversion__nav {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.75rem 1rem;
+        max-width: none;
+      }
+
+      .conversion__nav .cta-item:nth-child(5) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 50%;
+      }
+
+      .producto-frame {
+        --frame-size: min(18rem, 22rem);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      :root {
+        --pad-x: 3rem;
+      }
+
+      .conversion__nav {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1.25rem;
+      }
+
+      .conversion__nav .cta-item:nth-child(5) {
+        grid-column: auto;
+        justify-self: stretch;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="Navegación principal">
+    <div class="site-nav__inner">
+      <svg class="site-nav__wheat site-nav__wheat--left" viewBox="0 0 40 56" aria-hidden="true">
+        <path fill="currentColor" d="M20 54V22c0-2 1.5-4 3.5-5.5 1.2-.9 2.5-1.5 3.5-2.5.8-.8 1.2-1.8 1.2-2.8 0-1.2-.6-2.2-1.5-2.8C25.2 7.8 23 7 20 7s-5.2.8-7.2 2.4c-.9.6-1.5 1.6-1.5 2.8 0 1 .4 2 1.2 2.8 1 1 2.3 1.6 3.5 2.5C18.5 18 20 20 20 22v32z"/>
+        <ellipse cx="13" cy="16" rx="2.2" ry="4.5" fill="currentColor" transform="rotate(-32 13 16)"/>
+        <ellipse cx="17" cy="12" rx="2.2" ry="5" fill="currentColor"/>
+        <ellipse cx="23" cy="12" rx="2.2" ry="5" fill="currentColor"/>
+        <ellipse cx="27" cy="16" rx="2.2" ry="4.5" fill="currentColor" transform="rotate(32 27 16)"/>
+      </svg>
+      <a href="#hero" class="site-nav__brand">
+        <span class="site-nav__brand-sub">PANADERIA</span>
+        <span class="site-nav__brand-main">LA DINASTIA</span>
+      </a>
+      <svg class="site-nav__wheat site-nav__wheat--right" viewBox="0 0 40 56" aria-hidden="true">
+        <path fill="currentColor" d="M20 54V22c0-2 1.5-4 3.5-5.5 1.2-.9 2.5-1.5 3.5-2.5.8-.8 1.2-1.8 1.2-2.8 0-1.2-.6-2.2-1.5-2.8C25.2 7.8 23 7 20 7s-5.2.8-7.2 2.4c-.9.6-1.5 1.6-1.5 2.8 0 1 .4 2 1.2 2.8 1 1 2.3 1.6 3.5 2.5C18.5 18 20 20 20 22v32z"/>
+        <ellipse cx="13" cy="16" rx="2.2" ry="4.5" fill="currentColor" transform="rotate(-32 13 16)"/>
+        <ellipse cx="17" cy="12" rx="2.2" ry="5" fill="currentColor"/>
+        <ellipse cx="23" cy="12" rx="2.2" ry="5" fill="currentColor"/>
+        <ellipse cx="27" cy="16" rx="2.2" ry="4.5" fill="currentColor" transform="rotate(32 27 16)"/>
+      </svg>
+    </div>
+  </nav>
+
+  <a href="#hero" class="scroll-top" aria-label="Volver arriba">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+  </a>
+
+  <div class="app-container">
+
+    <header class="hero-header" id="hero">
+      <div class="logo-card">
+        <h1 class="sr-only">Panadería La Dinastía — Panadería Artesanal y Delivery en Montevideo</h1>
+        <p class="hero__welcome" aria-hidden="true">¡Bienvenidos!</p>
+        <span class="logo-sub" aria-hidden="true">PANADERIA</span>
+        <span class="logo-main" aria-hidden="true">LA DINASTIA</span>
+        <div class="logo-stars" aria-label="Calidad cinco estrellas">
+          <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <a href="https://www.instagram.com/ladinastiapanaderia/" class="logo-handle" target="_blank" rel="noopener noreferrer" aria-label="Sigue a La Dinastía en Instagram: @ladinastiapanaderia">@ladinastiapanaderia</a>
+      </div>
+    </header>
+
+    <main>
+
+      <section class="bienvenida-section" id="bienvenida" aria-label="Bienvenida">
+        <div class="bienvenida-upper">
+          <h2 class="card-upper-text">RECIÉN SALIDO DEL HORNO,</h2>
+        </div>
+        <div class="bienvenida-spacer" aria-hidden="true"></div>
+        <div class="bienvenida-lower">
+          <p class="card-lower-text">NO IMPORTA LA HORA QUE LEAS ESTO</p>
+        </div>
+      </section>
+
+      <!-- Fase 2: multi-sede -->
+      <section class="conversion" id="conversion">
+        <div class="conversion__header">
+          <h2 class="conversion__title">La Dinastía</h2>
+          <p class="conversion__subtitle">Juan Benito Blanco 730, Montevideo</p>
+        </div>
+
+        <nav class="conversion__nav" aria-label="Acciones comerciales">
+
+          <a href="https://maps.google.com/?q=Juan+Benito+Blanco+730+Montevideo" target="_blank" rel="noopener noreferrer" class="cta-item" aria-label="Ver ubicación en Google Maps">
+            <span class="cta-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </span>
+            <span class="cta-pill"><span class="cta-pill__label">Ubicación</span></span>
+          </a>
+
+          <a href="https://wa.me/584245475323" target="_blank" rel="noopener noreferrer" class="cta-item" aria-label="Pedir delivery por WhatsApp">
+            <span class="cta-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </span>
+            <span class="cta-pill"><span class="cta-pill__label">Delivery</span></span>
+          </a>
+
+          <a href="https://wa.me/584245475323?text=Hola%2C%20me%20interesa%20ver%20el%20men%C3%BA" target="_blank" rel="noopener noreferrer" class="cta-item" aria-label="Consultar menú por WhatsApp">
+            <span class="cta-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+            </span>
+            <span class="cta-pill"><span class="cta-pill__label">Menú</span></span>
+          </a>
+
+          <a href="https://wa.me/584245475323?text=Hola%2C%20quiero%20consultar%20el%20cat%C3%A1logo%20de%20tortas" target="_blank" rel="noopener noreferrer" class="cta-item" aria-label="Consultar catálogo de tortas por WhatsApp">
+            <span class="cta-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 4c0-1.66-1.34-3-3-3H9c-1.66 0-3 1.34-3 3v2h12v-2zm-1 3H7c-1.66 0-3 1.34-3 3v2c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-2c0-1.66-1.34-3-3-3z"/></svg>
+            </span>
+            <span class="cta-pill"><span class="cta-pill__label">Catálogo de Tortas</span></span>
+          </a>
+
+          <a href="https://wa.me/584245475323?text=Hola%2C%20quiero%20saber%20las%20promociones%20del%20d%C3%ADa" target="_blank" rel="noopener noreferrer" class="cta-item" aria-label="Consultar promociones por WhatsApp">
+            <span class="cta-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg>
+            </span>
+            <span class="cta-pill"><span class="cta-pill__label">Promociones</span></span>
+          </a>
+
+        </nav>
+      </section>
+
+      <section class="social-section" id="social">
+          <div class="social-header">
+            <span class="social-tag">Últimos Reels</span>
+            <h2 class="social-title">Síguenos en Redes</h2>
+            <a href="https://www.instagram.com/ladinastiapanaderia/reels/" class="social-handle-link" target="_blank" rel="noopener noreferrer" aria-label="Visita nuestro perfil de Instagram">@ladinastiapanaderia</a>
+          </div>
+          <div class="reels-grid-wrap">
+          <div class="reels-grid">
+          <a href="https://www.instagram.com/reel/DSTPKTJgeZ0/" class="reel-card" target="_blank" rel="noopener noreferrer" aria-label="Ver Reel en Instagram: DSTPKTJgeZ0">
+            <img class="reel-card__thumb" src="assets/images/reels/reel-01.jpg" alt="Reel 1 — La Dinastía Panadería" width="240" height="427" loading="lazy">
+          </a>
+          <a href="https://www.instagram.com/reel/DL3Je1Mv_I9/" class="reel-card" target="_blank" rel="noopener noreferrer" aria-label="Ver Reel en Instagram: DL3Je1Mv_I9">
+            <img class="reel-card__thumb" src="assets/images/reels/reel-02.jpg" alt="Reel 2 — La Dinastía Panadería" width="240" height="427" loading="lazy">
+          </a>
+          <a href="https://www.instagram.com/reel/DI1DoO5xO4y/" class="reel-card" target="_blank" rel="noopener noreferrer" aria-label="Ver Reel en Instagram: DI1DoO5xO4y">
+            <img class="reel-card__thumb" src="assets/images/reels/reel-03.jpg" alt="Reel 3 — La Dinastía Panadería" width="240" height="427" loading="lazy">
+          </a>
+          <a href="https://www.instagram.com/reel/DLsuFJoPjki/" class="reel-card" target="_blank" rel="noopener noreferrer" aria-label="Ver Reel en Instagram: DLsuFJoPjki">
+            <img class="reel-card__thumb" src="assets/images/reels/reel-04.jpg" alt="Reel 4 — La Dinastía Panadería" width="240" height="427" loading="lazy">
+          </a>
+          <a href="https://www.instagram.com/p/DZN69Hoh7GB/" class="reel-card" target="_blank" rel="noopener noreferrer" aria-label="Ver Reel en Instagram: DZN69Hoh7GB">
+            <img class="reel-card__thumb" src="assets/images/reels/reel-05.jpg" alt="Reel 5 — La Dinastía Panadería" width="240" height="427" loading="lazy">
+          </a>
+          <a href="https://www.instagram.com/p/DKzpGIxAfxv/" class="reel-card" target="_blank" rel="noopener noreferrer" aria-label="Ver Reel en Instagram: DKzpGIxAfxv">
+            <img class="reel-card__thumb" src="assets/images/reels/reel-06.jpg" alt="Reel 6 — La Dinastía Panadería" width="240" height="427" loading="lazy">
+          </a>
+          </div>
+          <div class="reels-more">
+            <a href="https://www.instagram.com/ladinastiapanaderia/reels/" class="reels-more__link" target="_blank" rel="noopener noreferrer" aria-label="Ver todos los reels en Instagram">Ver más en Instagram</a>
+          </div>
+          </div>
+      </section>
+
+    </main>
+
+    <section class="producto-section" id="producto" aria-label="Pan de jamón artesanal La Dinastía">
+      <div class="producto-frame">
+        <img
+          class="producto-hero"
+          src="assets/images/pan-de-jamon-hero.png"
+          alt="Pan de jamón artesanal partido sobre papel parafinado con logo La Dinastía"
+          width="720"
+          height="1080"
+          loading="lazy"
+        >
+      </div>
+    </section>
+
+    <footer class="main-footer">
+      <div class="footer-logo">
+        <span class="footer-logo-title">La Dinastía</span>
+        <span class="footer-logo-sub">Panadería</span>
+      </div>
+      <div class="footer-contact-info">
+        <address class="footer-address">Juan Benito Blanco 730, Montevideo, Uruguay</address>
+        <div>
+          <span>Delivery WhatsApp: </span>
+          <a href="https://wa.me/584245475323" class="footer-phone-link" aria-label="WhatsApp delivery 0424-5475323">0424-5475323</a>
+        </div>
+      </div>
+      <p class="footer-copyright">&copy; 2026 La Dinastía Panadería. Todos los derechos reservados.</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
